@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clearspace is a portfolio demo of a home-cleaning website with an interactive estimate.">
+  <title>Clearspace — Home Cleaning Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./">clearspace<span>.</span></a>
+    <a href="#estimate">Get an estimate <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <section class="intro" aria-labelledby="headline">
+        <p class="eyebrow">Home cleaning</p>
+        <h1 id="headline">Come home to <em>clean.</em></h1>
+        <p class="lead">Pick a clean that fits your home, then see what it might cost before you book.</p>
+        <ul class="services">
+          <li><strong>Standard clean</strong><span>Surfaces, floors, kitchen and bathrooms.</span></li>
+          <li><strong>Deep clean</strong><span>Extra time for buildup, baseboards and detail work.</span></li>
+        </ul>
+      </section>
+      <section class="card" id="estimate" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Your cleaning estimate</h2>
+        <p class="card-intro">Choose the rooms and extras you need.</p>
+        <form id="quote">
+          <label for="service">Cleaning type</label>
+          <select id="service" name="service">
+            <option value="standard">Standard clean</option>
+            <option value="deep">Deep clean</option>
+          </select>
+          <div class="rooms">
+            <div>
+              <label for="bedrooms">Bedrooms</label>
+              <select id="bedrooms" name="bedrooms">
+                <option value="0">Studio</option><option value="1">1</option>
+                <option value="2" selected>2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+            <div>
+              <label for="bathrooms">Bathrooms</label>
+              <select id="bathrooms" name="bathrooms">
+                <option value="1">1</option><option value="2" selected>2</option>
+                <option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option>
+              </select>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Extras</legend>
+            <label class="extra"><input type="checkbox" name="extras" value="oven"> Inside the oven <span>+$25</span></label>
+            <label class="extra"><input type="checkbox" name="extras" value="fridge"> Inside the fridge <span>+$20</span></label>
+          </fieldset>
+          <div class="total">
+            <div><strong>Estimated total</strong><small>Sample pricing in USD</small></div>
+            <output id="total" for="service bedrooms bathrooms" aria-live="polite">$120</output>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer">Clearspace is a fictional business. This portfolio demo does not accept bookings.</footer>
+</body>
+</html>
