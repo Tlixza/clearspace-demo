@@ -1,11 +1,19 @@
 # Clearspace
 
-Clearspace is an AI-assisted portfolio project for a fictional cleaning business. It combines a responsive service website with an interactive quote calculator. Visitors choose a cleaning type, room counts and extras to see an updated estimate immediately.
+[Open the live demo](https://tlixza.github.io/clearspace-demo/)
+
+[![Clearspace home page on desktop](preview.webp)](https://tlixza.github.io/clearspace-demo/)
+
+Clearspace is a portfolio project for a fictional residential cleaning business. The site helps visitors compare services and see how their choices affect an itemized quote.
+
+- Three service types with individual prices for bedrooms, bathrooms, and optional extras
+- Instant totals, clear line items, and a copyable estimate
+- Mobile-first layout, keyboard-friendly controls, and reduced-motion support
+
+The quote runs in the browser and uses sample prices. There is no booking or collection of contact details.
 
 ## Run locally
 
-From this directory, use any static file server such as VS Code Live Server or `python -m http.server 8000`, then open the local URL in a browser. The calculator runs in the browser and collects no information.
+Serve the repository over HTTP with a local static server. For example, with Python 3 installed, run `python -m http.server 8000` and open `http://localhost:8000`.
 
-## Put it on GitHub
-
-Upload the files to a public repository named `clearspace-demo`. In **Settings → Pages**, select **Deploy from a branch**, then select **main** and **/ (root)**. Pin the repository on your profile and put the published demo URL in its About section.
+The site uses HTML, CSS, and JavaScript modules. GitHub Pages serves the source directly. The Manrope font is distributed under the [SIL Open Font License](Manrope-OFL.txt).

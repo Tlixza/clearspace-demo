@@ -3,68 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Clearspace is a portfolio demo of a home-cleaning website with an interactive estimate.">
-  <title>Clearspace — Home Cleaning Demo</title>
+  <meta name="description" content="Explore Clearspace, a residential cleaning website concept with an interactive, itemized quote calculator.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta property="og:title" content="Clearspace — A clean home feels different">
+  <meta property="og:description" content="A residential cleaning website concept with a live, itemized quote calculator.">
+  <meta property="og:image" content="https://tlixza.github.io/clearspace-demo/living-room.webp">
+  <title>Clearspace — A clean home feels different</title>
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="icon.png">
   <script type="module" src="app.mjs"></script>
 </head>
-<body>
-  <header class="wrap top">
-    <a class="brand" href="./">clearspace<span>.</span></a>
-    <a href="#estimate">Get an estimate <span aria-hidden="true">↗</span></a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell site-header">
+    <a class="wordmark" href="#top"><span class="brand-icon" aria-hidden="true">✦</span>Clearspace<span class="period">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#questions">FAQs</a>
+      <a href="#estimate" class="button button-small">Get an estimate <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
-  <main class="wrap">
-    <div class="hero">
-      <section class="intro" aria-labelledby="headline">
-        <p class="eyebrow">Home cleaning</p>
-        <h1 id="headline">Come home to <em>clean.</em></h1>
-        <p class="lead">Pick a clean that fits your home, then see what it might cost before you book.</p>
-        <ul class="services">
-          <li><strong>Standard clean</strong><span>Surfaces, floors, kitchen and bathrooms.</span></li>
-          <li><strong>Deep clean</strong><span>Extra time for buildup, baseboards and detail work.</span></li>
-        </ul>
-      </section>
-      <section class="card" id="estimate" aria-labelledby="estimate-title">
-        <h2 id="estimate-title">Your cleaning estimate</h2>
-        <p class="card-intro">Choose the rooms and extras you need.</p>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true"></span> Home cleaning</p>
+        <h1 id="headline">A clean home<br>feels <em>different.</em></h1>
+        <p>Find the right clean for your space and see an itemized estimate before you decide.</p>
+        <a class="button" href="#estimate">Build my estimate <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="living-room.webp" alt="Sunlit living room with a cream sofa, olive tree and travertine table" fetchpriority="high" width="1440" height="960">
+      </div>
+    </section>
+
+    <section class="services section" id="services" aria-labelledby="service-heading">
+      <div class="section-intro">
+        <div><p class="eyebrow"><span aria-hidden="true"></span> Our services</p><h2 id="service-heading">Find your kind of clean.</h2></div>
+        <p>From a regular reset to a fresh start in a new space, choose the level of care your home needs.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">✧</span>
+          <h3>Standard clean</h3>
+          <p>Floors, surfaces, bathrooms and kitchen exteriors. A simple reset for a home that’s cleaned regularly.</p>
+          <a href="#estimate" data-service="standard">Estimate a standard clean <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">✦</span>
+          <h3>Deep clean</h3>
+          <p>Everything in a standard clean, with extra time for buildup, baseboards and hard-to-reach spots.</p>
+          <a href="#estimate" data-service="deep">Estimate a deep clean <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-icon service-door" aria-hidden="true">⌂</span>
+          <h3>Move-out clean</h3>
+          <p>A detailed clean for an empty home, including cabinet interiors and the places furniture used to hide.</p>
+          <a href="#estimate" data-service="move">Estimate a move-out clean <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section" id="estimate" aria-labelledby="estimate-title">
+      <div class="section-intro">
+        <div><p class="eyebrow"><span aria-hidden="true"></span> Live price calculator</p><h2 id="estimate-title">Build your estimate.</h2></div>
+        <p>Choose a service, tell us the size of your place, and add any extras. Your price updates as you go.</p>
+      </div>
+      <div class="quote-layout">
         <form id="quote">
-          <label for="service">Cleaning type</label>
-          <select id="service" name="service">
-            <option value="standard">Standard clean</option>
-            <option value="deep">Deep clean</option>
-          </select>
-          <div class="rooms">
-            <div>
-              <label for="bedrooms">Bedrooms</label>
-              <select id="bedrooms" name="bedrooms">
-                <option value="0">Studio</option><option value="1">1</option>
-                <option value="2" selected>2</option><option value="3">3</option>
-                <option value="4">4</option><option value="5">5</option>
-                <option value="6">6</option>
-              </select>
-            </div>
-            <div>
-              <label for="bathrooms">Bathrooms</label>
-              <select id="bathrooms" name="bathrooms">
-                <option value="1">1</option><option value="2" selected>2</option>
-                <option value="3">3</option><option value="4">4</option>
-                <option value="5">5</option><option value="6">6</option>
-              </select>
-            </div>
-          </div>
           <fieldset>
-            <legend>Extras</legend>
-            <label class="extra"><input type="checkbox" name="extras" value="oven"> Inside the oven <span>+$25</span></label>
-            <label class="extra"><input type="checkbox" name="extras" value="fridge"> Inside the fridge <span>+$20</span></label>
+            <legend>Cleaning type</legend>
+            <div class="service-options">
+              <label><input type="radio" name="service" value="standard" checked><span>Standard</span></label>
+              <label><input type="radio" name="service" value="deep"><span>Deep clean</span></label>
+              <label><input type="radio" name="service" value="move"><span>Move-out</span></label>
+            </div>
           </fieldset>
-          <div class="total">
-            <div><strong>Estimated total</strong><small>Sample pricing in USD</small></div>
-            <output id="total" for="service bedrooms bathrooms" aria-live="polite">$120</output>
-          </div>
+          <fieldset>
+            <legend>Home size</legend>
+            <div class="rooms">
+              <div class="room">
+                <label for="bedrooms">Bedrooms</label>
+                <div class="stepper">
+                  <button type="button" data-room="bedrooms" data-step="-1" aria-label="Remove a bedroom" hidden>−</button>
+                  <input type="number" id="bedrooms" name="bedrooms" value="2" min="0" max="6" inputmode="numeric">
+                  <button type="button" data-room="bedrooms" data-step="1" aria-label="Add a bedroom" hidden>+</button>
+                </div>
+              </div>
+              <div class="room">
+                <label for="bathrooms">Bathrooms</label>
+                <div class="stepper">
+                  <button type="button" data-room="bathrooms" data-step="-1" aria-label="Remove a bathroom" hidden>−</button>
+                  <input type="number" id="bathrooms" name="bathrooms" value="2" min="1" max="6" inputmode="numeric">
+                  <button type="button" data-room="bathrooms" data-step="1" aria-label="Add a bathroom" hidden>+</button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Optional extras</legend>
+            <div class="extras">
+              <label><input type="checkbox" name="extras" value="oven"><span>Inside the oven</span><strong>+$25</strong></label>
+              <label><input type="checkbox" name="extras" value="fridge"><span>Inside the fridge</span><strong>+$20</strong></label>
+              <label><input type="checkbox" name="extras" value="windows"><span>Interior window glass</span><strong>+$35</strong></label>
+            </div>
+          </fieldset>
+          <button class="reset" type="reset" hidden>Reset estimate</button>
+          <noscript><p class="note">Enable JavaScript to use the quote calculator.</p></noscript>
         </form>
-      </section>
-    </div>
+        <aside class="quote-summary" aria-labelledby="summary-title">
+          <h3 id="summary-title">Your estimate</h3>
+          <dl class="line-items" id="line-items">
+            <div><dt>Standard clean</dt><dd>$60</dd></div>
+            <div><dt>2 bedrooms</dt><dd>$36</dd></div>
+            <div><dt>2 bathrooms</dt><dd>$24</dd></div>
+          </dl>
+          <div class="quote-total">
+            <div><strong>Estimated total</strong><small>Sample pricing in USD</small></div>
+            <output id="total" form="quote" for="bedrooms bathrooms" aria-live="polite" aria-atomic="true">$120</output>
+          </div>
+          <button class="button button-light" id="copy" type="button" aria-describedby="copy-status" hidden>Copy estimate <span aria-hidden="true">↗</span></button>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section faq" id="questions" aria-labelledby="faq-title">
+      <img src="kitchen.webp" alt="A clean kitchen with oak cabinets and a pale stone worktop" width="1200" height="800" loading="lazy">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> Common questions</p>
+        <h2 id="faq-title">Before you estimate.</h2>
+        <div class="questions">
+          <details><summary>What’s included in a standard clean?</summary><p>Dusting accessible surfaces, vacuuming and mopping, wiping kitchen counters and appliance exteriors, and cleaning sinks, toilets and showers.</p></details>
+          <details><summary>Which service should I choose?</summary><p>Choose Standard for routine upkeep, Deep for a home that needs more attention, or Move-out if the space is empty and ready for a handover.</p></details>
+          <details><summary>How is the price calculated?</summary><p>Each service starts at a base price. Bedrooms add $18 each, bathrooms add $12 each, and optional extras are priced individually in the calculator.</p></details>
+          <details><summary>Can I book a cleaning here?</summary><p>Clearspace is a fictional business. The calculator uses sample prices and runs in your browser. It doesn’t collect contact information or take bookings.</p></details>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="wrap footer">Clearspace is a fictional business. This portfolio demo does not accept bookings.</footer>
+
+  <footer class="shell site-footer">
+    <a class="wordmark" href="#top"><span class="brand-icon" aria-hidden="true">✦</span>Clearspace<span class="period">.</span></a>
+    <p>A portfolio demo for a fictional cleaning service.</p>
+    <a href="https://github.com/Tlixza">Built by Tlixza <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
